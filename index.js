@@ -20,7 +20,10 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD,
 });
 
-app.get('/', async (req, res) => {
+app.get('/', (req, res) => {
+  res.send('Hello World!');
+});
+app.get('/user', async (req, res) => {
   try {
     const result = await pool.query(
       'SELECT * FROM users ORDER BY id'
